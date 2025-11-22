@@ -1,1 +1,100 @@
-<p>pay-history works!</p>
+<div class="page-container">
+  <!-- Encabezado -->
+  <div class="page-header">
+    <h1>Próximas Renovaciones</h1>
+    <p class="subtitle">Próximos 5 vencimientos</p>
+  </div>
+
+  <!-- Botones de ordenamiento -->
+  <div class="sort-buttons">
+    <span class="sort-label">Ordenamiento Rápido:</span>
+    <button
+      class="sort-btn"
+      [class.active]="sortOrder() === 'asc'"
+      (click)="sortAscending()"
+    >
+      ↑ Próximas primero
+    </button>
+    <button
+      class="sort-btn"
+      [class.active]="sortOrder() === 'desc'"
+      (click)="sortDescending()"
+    >
+      ↓ Lejanas primero
+    </button>
+  </div>
+
+  <!-- Tabla de renovaciones -->
+  <div class="table-container">
+    <table class="renewals-table">
+      <thead>
+        <tr>
+          <th>Servicio</th>
+          <th>Categoría</th>
+          <th>Precio</th>
+          <th>Próxima Renovación</th>
+          <th>Días</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let renewal of paginatedRenewals()"
+          [class]="'urgency-' + getUrgencyBadge(renewal.daysUntil)"
+        >
+          <td class="service-name">
+            <span class="service-icon">{{ getCategoryIcon(renewal.category) }}</span>
+            <strong>{{ renewal.name }}</strong>
+          </td>
+          <td class="category">
+            <span [ngClass]="getCategoryColor(renewal.category)">
+              {{ renewal.category }}
+            </span>
+          </td>
+          <td class="price">${{ renewal.price.toFixed(2) }}</td>
+          <td class="renewal-date">{{ renewal.renewalDate }}</td>
+          <td class="days">
+            <span class="days-badge">{{ renewal.daysUntil }}</span>
+          </td>
+          <td class="urgency">
+            {{ getUrgencyLabel(renewal.daysUntil) }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Paginación -->
+    <app-pagination
+      [currentPage]="currentPage()"
+      [totalPages]="totalPages()"
+      [totalItems]="sortedRenewals().length"
+      [itemsPerPage]="itemsPerPage"
+      (goFirst)="goToFirstPage()"
+      (goPrevious)="goToPreviousPage()"
+      (goNext)="goToNextPage()"
+      (goLast)="goToLastPage()"
+      (goToPage)="goToPage($event)"
+    ></app-pagination>
+  </div>
+
+  <!-- Estadísticas -->
+  <div class="stats-section">
+    <div class="stat-card">
+      <h3>🔴 Renovaciones Urgentes</h3>
+      <p class="stat-value">{{ countUrgent() }}</p>
+      <p class="stat-detail">En los próximos 3 días</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>🟡 Próximamente</h3>
+      <p class="stat-value">{{ countSoon() }}</p>
+      <p class="stat-detail">En los próximos 7 días</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>💰 Total a Renovar</h3>
+      <p class="stat-value">${{ getTotalRenewal().toFixed(2) }}</p>
+      <p class="stat-detail">Todos los servicios</p>
+    </div>
+  </div>
+</div>

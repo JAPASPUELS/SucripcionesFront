@@ -1,0 +1,67 @@
+<div class="pagination-container">
+  <!-- Información de items mostrados -->
+  <div class="pagination-info">
+    <span class="text-sm text-gray-600">
+      Mostrando <strong>{{ startItem }}</strong> - <strong>{{ endItem }}</strong> de <strong>{{ totalItems }}</strong>
+    </span>
+  </div>
+
+  <!-- Controles de navegación -->
+  <div class="pagination-controls">
+    <!-- Botón Primera Página -->
+    <button
+      class="pagination-btn"
+      [disabled]="!canGoPrevious"
+      [class.disabled]="!canGoPrevious"
+      (click)="onGoFirst()"
+      title="Primera página"
+    >
+      ⟨⟨
+    </button>
+
+    <!-- Botón Página Anterior -->
+    <button
+      class="pagination-btn"
+      [disabled]="!canGoPrevious"
+      [class.disabled]="!canGoPrevious"
+      (click)="onGoPrevious()"
+      title="Página anterior"
+    >
+      ‹
+    </button>
+
+    <!-- Números de página -->
+    <div class="pagination-numbers">
+      <button
+        *ngFor="let page of getPageNumbers()"
+        class="pagination-number"
+        [class.active]="page === currentPage"
+        (click)="onGoToPage(page)"
+      >
+        {{ page }}
+      </button>
+    </div>
+
+    <!-- Botón Página Siguiente -->
+    <button
+      class="pagination-btn"
+      [disabled]="!canGoNext"
+      [class.disabled]="!canGoNext"
+      (click)="onGoNext()"
+      title="Página siguiente"
+    >
+      ›
+    </button>
+
+    <!-- Botón Última Página -->
+    <button
+      class="pagination-btn"
+      [disabled]="!canGoNext"
+      [class.disabled]="!canGoNext"
+      (click)="onGoLast()"
+      title="Última página"
+    >
+      ⟩⟩
+    </button>
+  </div>
+</div>

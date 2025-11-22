@@ -1,0 +1,45 @@
+<!-- Fondo oscuro -->
+<div
+  class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[9999] transition-opacity"
+  (click)="onCancel()"
+>
+  <!-- Modal de confirmación -->
+  <div
+    class="bg-white rounded-3xl shadow-xl w-full max-w-md p-6 relative z-[10000] animate-fade-up"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Icono de advertencia -->
+    <div class="flex justify-center mb-4">
+      <div class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center">
+        <span class="text-3xl">⚠️</span>
+      </div>
+    </div>
+
+    <!-- Título -->
+    <h2 class="text-2xl font-semibold text-gray-800 text-center mb-2">
+      ¿Estás seguro?
+    </h2>
+
+    <!-- Descripción -->
+    <p class="text-gray-600 text-center mb-6">
+      Estás a punto de eliminar <strong>{{ itemName }}</strong>. Esta acción no se puede deshacer.
+    </p>
+
+    <!-- Botones -->
+    <div class="flex gap-3 justify-end">
+      <button
+        class="px-4 py-2 rounded-xl bg-gray-200 text-gray-700 font-medium hover:bg-gray-300 transition"
+        (click)="onCancel()"
+      >
+        Cancelar
+      </button>
+
+      <button
+        class="px-4 py-2 rounded-xl bg-red-600 text-white font-medium hover:bg-red-700 transition shadow-md"
+        (click)="onConfirm()"
+      >
+        Eliminar
+      </button>
+    </div>
+  </div>
+</div>

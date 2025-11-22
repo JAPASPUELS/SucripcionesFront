@@ -9,7 +9,10 @@
     <!-- Encabezado -->
     <div class="top-row">
       <div class="name-section">
-        <div class="icon" [ngClass]="categoryBg(data.category)"></div>
+        <div class="category-badge" [ngClass]="getCategoryBadgeClass(data.category)">
+          <span class="badge-icon">{{ getCategoryIcon(data.category) }}</span>
+          <span class="badge-label">{{ data.category }}</span>
+        </div>
         <h3 class="name">{{ data.name }}</h3>
       </div>
 

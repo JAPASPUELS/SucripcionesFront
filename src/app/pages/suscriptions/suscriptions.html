@@ -17,21 +17,59 @@
     <!-- Lista de Suscripciones -->
     <div class="flex flex-col gap-4">
       <app-subscription-item
-        *ngFor="let s of subscriptions()"
+        *ngFor="let s of paginatedSubscriptions()"
         [data]="s"
         (edit)="onEdit($event)"
         (delete)="onDelete($event)"
       ></app-subscription-item>
     </div>
 
+    <!-- Componente de Paginación -->
+    <app-pagination
+      [currentPage]="currentPage()"
+      [totalPages]="totalPages()"
+      [totalItems]="subscriptions().length"
+      [itemsPerPage]="itemsPerPage"
+      (goFirst)="goToFirstPage()"
+      (goPrevious)="goToPreviousPage()"
+      (goNext)="goToNextPage()"
+      (goLast)="goToLastPage()"
+      (goToPage)="goToPage($event)"
+    ></app-pagination>
+
   </section>
 
 
   <!-- Columna derecha -->
   <aside class="right-column">
+    <!-- Tarjeta: Total de Suscripciones -->
     <div class="stats-card">
-      <h3>Total mensual</h3>
-      <p class="total">${{ totalMonthly() }}</p>
+      <div class="card-header">
+        <h3>Total de suscripciones</h3>
+        <span class="card-icon">📱</span>
+      </div>
+      <p class="stat-value">{{ totalSubscriptions() }}</p>
+      <p class="stat-subtitle">{{ totalSubscriptions() === 1 ? 'suscripción activa' : 'suscripciones activas' }}</p>
+    </div>
+
+    <!-- Tarjeta: Gasto Mensual -->
+    <div class="stats-card">
+      <div class="card-header">
+        <h3>Gasto mensual</h3>
+        <span class="card-icon">💰</span>
+      </div>
+      <p class="stat-value">${{ totalMonthly().toFixed(2) }}</p>
+      <p class="stat-subtitle">Total este mes</p>
+    </div>
+
+    <!-- Tarjeta: Próxima Renovación -->
+    <div class="stats-card" *ngIf="nextRenewal()">
+      <div class="card-header">
+        <h3>Próxima renovación</h3>
+        <span class="card-icon">📅</span>
+      </div>
+      <p class="stat-value">{{ daysUntilNextRenewal() }} días</p>
+      <p class="stat-subtitle">{{ nextRenewal()?.name }}</p>
     </div>
   </aside>
 
@@ -44,4 +82,11 @@
   (close)="closeModal()"
   (save)="handleSave($event)"
 ></app-subscription-modal>
+
+<app-delete-confirmation-modal
+  *ngIf="isDeleteModalOpen()"
+  [itemName]="subscriptionToDelete()?.name"
+  (confirm)="confirmDelete()"
+  (cancel)="closeDeleteModal()"
+></app-delete-confirmation-modal>
 

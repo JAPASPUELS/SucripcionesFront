@@ -1,0 +1,248 @@
+.page-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Encabezado */
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 0.5rem 0;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  color: #64748b;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Botones de ordenamiento */
+.sort-buttons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.sort-label {
+  font-weight: 600;
+  color: #475569;
+}
+
+.sort-btn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.75rem;
+  background: #f5f5f7;
+  border: 2px solid transparent;
+  color: #333;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sort-btn:hover {
+  background: #e8e8ea;
+  transform: translateY(-2px);
+}
+
+.sort-btn.active {
+  background: #2563eb;
+  color: white;
+  border-color: #1d4ed8;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* Tabla */
+.table-container {
+  background: white;
+  border-radius: 1.2rem;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  margin-bottom: 2rem;
+  border: 1px solid #f0f0f2;
+}
+
+.renewals-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.renewals-table thead {
+  background: #f8f9fa;
+  border-bottom: 2px solid #e5e5e5;
+}
+
+.renewals-table th {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  font-weight: 600;
+  color: #64748b;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.renewals-table tbody tr {
+  border-bottom: 1px solid #f0f0f2;
+  transition: all 0.2s ease;
+}
+
+.renewals-table tbody tr:hover {
+  background: #f8fafc;
+  transform: scale(1.01);
+}
+
+.renewals-table td {
+  padding: 1rem 1.5rem;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+/* Filas con urgencia */
+.urgency-urgente {
+  border-left: 4px solid #dc2626;
+  background: #fef2f2;
+}
+
+.urgency-pronto {
+  border-left: 4px solid #f59e0b;
+  background: #fffbf0;
+}
+
+.urgency-normal {
+  border-left: 4px solid #16a34a;
+  background: #f7fee7;
+}
+
+/* Celdas específicas */
+.service-name {
+  font-weight: 600;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.service-icon {
+  font-size: 1.2rem;
+}
+
+.category {
+  font-weight: 500;
+}
+
+.price {
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.renewal-date {
+  color: #64748b;
+  font-family: monospace;
+}
+
+.days {
+  text-align: center;
+}
+
+.days-badge {
+  display: inline-block;
+  background: #e0e7ff;
+  color: #2563eb;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.urgency {
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Estadísticas */
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.stat-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 1.2rem;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0f0f2;
+  transition: all 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.stat-card h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #475569;
+  margin: 0 0 0.75rem 0;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0.5rem 0 0.25rem 0;
+}
+
+.stat-detail {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-container {
+    padding: 1rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .sort-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sort-label {
+    font-size: 0.9rem;
+  }
+
+  .sort-btn {
+    width: 100%;
+  }
+
+  .renewals-table th,
+  .renewals-table td {
+    padding: 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .stats-section {
+    grid-template-columns: 1fr;
+  }
+}
