@@ -1,0 +1,72 @@
+<section class="home-container">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <div class="relative overflow-hidden rounded-2xl bg-white shadow-md">
+
+      <div class="absolute inset-0 bg-gradient-to-r from-white to-slate-50 pointer-events-none"></div>
+
+      <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center p-10">
+
+        <div class="space-y-6">
+          <div class="inline-flex items-center gap-3 bg-slate-50/70 px-3 py-1 rounded-full text-sm text-slate-700">
+
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            <span>Panel de Control</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight">
+            Gestiona tus
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-600 to-indigo-500">Suscripciones</span>
+            con claridad
+          </h1>
+
+          <p class="text-lg text-slate-600 max-w-xl">
+            Controla tus gastos mensuales, revisa próximas renovaciones y organiza tus servicios desde un único lugar.
+            Intuitivo, limpio y pensado para ahorrar tiempo.
+          </p>
+
+          <div class="flex flex-wrap gap-3 mt-4">
+            <button
+              class="flex items-center gap-2 px-4 py-2 rounded-lg font-medium shadow-sm transition transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-sky-300 bg-sky-600 text-white"
+              (click)="onManageSubscriptions()"
+              aria-label="Ir a gestionar suscripciones"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+              </svg>
+              {{ ctaLabel() }}
+            </button>
+          </div>
+        </div>
+
+        <div class="hidden md:flex justify-center">
+          <div class="w-full max-w-md rounded-xl bg-gradient-to-tr from-white to-slate-50 p-6 border border-slate-100 shadow-sm">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-lg bg-sky-50 flex items-center justify-center">
+                <svg class="w-6 h-6 text-sky-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v4a1 1 0 0 0 1 1h3v6h8v-6h3a1 1 0 0 0 1-1V7"/>
+                </svg>
+              </div>
+
+              <div>
+                <p class="text-sm text-slate-500">Estado</p>
+                <p class="text-lg font-semibold text-slate-900">Sin suscripciones</p>
+              </div>
+            </div>
+
+            <div class="mt-6 text-sm text-slate-500">
+              <p>Registra servicios, establece fechas de renovación y recibe recordatorios automáticos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="absolute -left-20 -top-12 w-72 h-72 rounded-full blur-3xl opacity-20 bg-blue-700/60 animate-float-slow pointer-events-none"></div>
+      <div class="absolute -right-16 -bottom-10 w-56 h-56 rounded-full blur-2xl opacity-18 bg-blue-700/60 animate-float-slower pointer-events-none"></div>
+    </div>
+
+  </div>
+</section>

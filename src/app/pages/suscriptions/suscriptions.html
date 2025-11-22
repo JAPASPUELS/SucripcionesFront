@@ -1,0 +1,47 @@
+<div class="page-container">
+
+  <!-- Columna izquierda -->
+  <section class="left-column">
+
+    <!-- Botón Nueva Suscripción -->
+    <button class="btn-primary" (click)="openCreateModal()">
+      + Nueva Suscripción
+    </button>
+
+    <!-- Filtros -->
+    <div class="filters">
+      <button class="filter-btn" (click)="sortByPriceDesc()">Mayor a Menor</button>
+      <button class="filter-btn" (click)="sortByPriceAsc()">Menor a Mayor</button>
+      <button class="filter-btn" (click)="sortByName()">A → Z</button>
+    </div>
+    <!-- Lista de Suscripciones -->
+    <div class="flex flex-col gap-4">
+      <app-subscription-item
+        *ngFor="let s of subscriptions()"
+        [data]="s"
+        (edit)="onEdit($event)"
+        (delete)="onDelete($event)"
+      ></app-subscription-item>
+    </div>
+
+  </section>
+
+
+  <!-- Columna derecha -->
+  <aside class="right-column">
+    <div class="stats-card">
+      <h3>Total mensual</h3>
+      <p class="total">${{ totalMonthly() }}</p>
+    </div>
+  </aside>
+
+</div>
+
+
+<app-subscription-modal
+  *ngIf="isModalOpen()"
+  [formData]="selectedSubscription()"
+  (close)="closeModal()"
+  (save)="handleSave($event)"
+></app-subscription-modal>
+

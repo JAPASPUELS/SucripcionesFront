@@ -1,0 +1,42 @@
+<div class="card">
+
+  <!-- Side Color -->
+  <div class="side-bar" [ngClass]="categoryBg(data.category)"></div>
+
+  <!-- Contenido -->
+  <div class="content">
+
+    <!-- Encabezado -->
+    <div class="top-row">
+      <div class="name-section">
+        <div class="icon" [ngClass]="categoryBg(data.category)"></div>
+        <h3 class="name">{{ data.name }}</h3>
+      </div>
+
+      <div class="cost">
+        ${{ data.price.toFixed(2) }}
+      </div>
+    </div>
+
+    <!-- Fechas -->
+    <div class="dates">
+      <div class="date-item">
+        <span class="label">Pago</span>
+        <span class="value">{{ data.payDate }}</span>
+      </div>
+
+      <div class="date-item">
+        <span class="label">Renovación</span>
+        <span class="value">{{ data.renewalDate }}</span>
+      </div>
+    </div>
+
+    <!-- Acciones -->
+    <div class="actions">
+      <button class="btn edit" (click)="emitEdit()">Editar</button>
+      <button class="btn delete" (click)="emitDelete()">Eliminar</button>
+    </div>
+
+  </div>
+
+</div>
